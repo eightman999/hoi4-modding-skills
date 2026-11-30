@@ -1,3 +1,5 @@
+![Banner](./.github/banner.svg)
+
 # Hearts of Iron IV Modding AI Agent Skills
 
 This package is a collection of general-purpose AI agent skills (Skills) designed to assist in Hearts of Iron IV (HOI4) mod development.
@@ -70,3 +72,7 @@ If you edit the contents of a skill and need to rebuild the `.skill` zip archive
 
 ---
 This package is structured for easy distribution. Good luck with your HOI4 modding!
+
+---
+
+**Sponsor:** If this project is useful to you, consider [sponsoring @eightman999](https://github.com/sponsors/eightman999).

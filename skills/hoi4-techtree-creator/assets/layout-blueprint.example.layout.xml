@@ -1,0 +1,101 @@
+<?xml version='1.0' encoding='utf-8'?>
+<layoutBlueprint schemaVersion="2" id="aurora_research_layout" folderId="aurora_research_folder" flow="horizontal">
+  <budgets>
+    <budget name="max_canvas_height" value="900" valueType="integer" />
+    <budget name="max_canvas_width" value="1700" valueType="integer" />
+    <budget name="max_fanout" value="2" valueType="integer" />
+    <budget name="max_long_edge" value="3" valueType="integer" />
+    <budget name="target_occupancy" value="0.14" valueType="float" />
+  </budgets>
+  <gridboxes>
+    <gridbox id="aurora_primary_grid" name="aurora_primary_grid" format="LEFT" visibilityGroup="default">
+      <origin x="128" xType="integer" y="96" yType="integer" />
+      <slot width="220" widthType="integer" height="84" heightType="integer" />
+    </gridbox>
+  </gridboxes>
+  <lanes>
+    <lane id="core_lane" order="0" />
+    <lane id="frame_lane" order="2" />
+    <lane id="merge_lane" order="4" />
+    <lane id="signal_lane" order="6" />
+  </lanes>
+  <templates>
+    <template id="wide_card">
+      <slots>
+        <slot name="sub_technology_slot_1">
+          <position x="140" xType="integer" y="22" yType="integer" />
+          <size width="32" widthType="integer" height="32" heightType="integer" />
+        </slot>
+      </slots>
+    </template>
+    <template id="wide_alt_card">
+      <slots />
+    </template>
+    <template id="small_card">
+      <slots />
+    </template>
+  </templates>
+  <nodes>
+    <node id="aurora_origin" label="Foundations" gridbox="aurora_primary_grid" rank="0" lane="merge_lane" width="183" widthType="integer" height="84" heightType="integer" template="wide_card" visibilityGroup="default" startYear="1936">
+      <position x="0" xType="integer" y="4" yType="integer" />
+      <offset x="0" xType="integer" y="0" yType="integer" />
+      <allow />
+      <subtechBindings>
+        <subtech childId="aurora_origin_subtech" slotName="sub_technology_slot_1" order="0" />
+      </subtechBindings>
+    </node>
+    <node id="aurora_frame" label="Frame discipline" gridbox="aurora_primary_grid" rank="1" lane="frame_lane" width="183" widthType="integer" height="84" heightType="integer" template="wide_card" visibilityGroup="default" startYear="1938">
+      <position x="1" xType="integer" y="2" yType="integer" />
+      <offset x="0" xType="integer" y="0" yType="integer" />
+      <allow />
+      <subtechBindings />
+    </node>
+    <node id="aurora_signal" label="Signal discipline" gridbox="aurora_primary_grid" rank="1" lane="signal_lane" width="183" widthType="integer" height="84" heightType="integer" template="wide_card" visibilityGroup="default" startYear="1938">
+      <position x="1" xType="integer" y="6" yType="integer" />
+      <offset x="0" xType="integer" y="0" yType="integer" />
+      <allow />
+      <subtechBindings />
+    </node>
+    <node id="aurora_hub" label="Convergent method" gridbox="aurora_primary_grid" rank="2" lane="merge_lane" width="204" widthType="integer" height="72" heightType="integer" template="wide_alt_card" visibilityGroup="default" startYear="1940">
+      <position x="2" xType="integer" y="4" yType="integer" />
+      <offset x="-10.5" xType="float" y="6" yType="integer" />
+      <allow />
+      <subtechBindings />
+    </node>
+    <node id="aurora_frame_refit" label="Frame refinement" gridbox="aurora_primary_grid" rank="3" lane="frame_lane" width="183" widthType="integer" height="84" heightType="integer" template="wide_card" visibilityGroup="default" startYear="1942">
+      <position x="3" xType="integer" y="2" yType="integer" />
+      <offset x="0" xType="integer" y="0" yType="integer" />
+      <allow />
+      <subtechBindings />
+    </node>
+    <node id="aurora_signal_refit" label="Signal refinement" gridbox="aurora_primary_grid" rank="3" lane="signal_lane" width="183" widthType="integer" height="84" heightType="integer" template="wide_card" visibilityGroup="default" startYear="1942">
+      <position x="3" xType="integer" y="6" yType="integer" />
+      <offset x="0" xType="integer" y="0" yType="integer" />
+      <allow />
+      <subtechBindings />
+    </node>
+    <node id="aurora_convergence" label="Unified practice" gridbox="aurora_primary_grid" rank="4" lane="merge_lane" width="204" widthType="integer" height="72" heightType="integer" template="wide_alt_card" visibilityGroup="default" startYear="1944">
+      <position x="4" xType="integer" y="4" yType="integer" />
+      <offset x="-10.5" xType="float" y="6" yType="integer" />
+      <allow />
+      <subtechBindings />
+    </node>
+    <node id="aurora_horizon" label="End" gridbox="aurora_primary_grid" rank="5" lane="core_lane" width="72" widthType="integer" height="72" heightType="integer" template="small_card" visibilityGroup="default" startYear="1946">
+      <position x="5" xType="integer" y="0" yType="integer" />
+      <offset x="0" xType="integer" y="0" yType="integer" />
+      <allow />
+      <subtechBindings />
+    </node>
+  </nodes>
+  <edges>
+    <edge source="aurora_origin" target="aurora_frame" visual="true" allowBackward="false" routeVerified="true" allowCycle="false" />
+    <edge source="aurora_origin" target="aurora_signal" visual="true" allowBackward="false" routeVerified="true" allowCycle="false" />
+    <edge source="aurora_frame" target="aurora_hub" visual="true" allowBackward="false" routeVerified="true" allowCycle="false" />
+    <edge source="aurora_signal" target="aurora_hub" visual="true" allowBackward="false" routeVerified="true" allowCycle="false" />
+    <edge source="aurora_hub" target="aurora_frame_refit" visual="true" allowBackward="false" routeVerified="true" allowCycle="false" />
+    <edge source="aurora_hub" target="aurora_signal_refit" visual="true" allowBackward="false" routeVerified="true" allowCycle="false" />
+    <edge source="aurora_frame_refit" target="aurora_convergence" visual="true" allowBackward="false" routeVerified="true" allowCycle="false" />
+    <edge source="aurora_signal_refit" target="aurora_convergence" visual="true" allowBackward="false" routeVerified="true" allowCycle="false" />
+    <edge source="aurora_convergence" target="aurora_horizon" visual="true" allowBackward="false" routeVerified="true" allowCycle="false" />
+  </edges>
+</layoutBlueprint>

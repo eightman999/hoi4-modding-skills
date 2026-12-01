@@ -1,0 +1,247 @@
+{
+  "schema_version": 2,
+  "id": "aurora_research_layout",
+  "folder_id": "aurora_research_folder",
+  "flow": "horizontal",
+  "gridboxes": [
+    {
+      "id": "aurora_primary_grid",
+      "name": "aurora_primary_grid",
+      "format": "LEFT",
+      "origin": {
+        "x": 128,
+        "y": 96
+      },
+      "slot": {
+        "width": 220,
+        "height": 84
+      }
+    }
+  ],
+  "lanes": [
+    {
+      "id": "core_lane",
+      "order": 0
+    },
+    {
+      "id": "frame_lane",
+      "order": 2
+    },
+    {
+      "id": "merge_lane",
+      "order": 4
+    },
+    {
+      "id": "signal_lane",
+      "order": 6
+    }
+  ],
+  "templates": [
+    {
+      "id": "wide_card",
+      "slots": [
+        {
+          "name": "sub_technology_slot_1",
+          "position": {
+            "x": 140,
+            "y": 22
+          },
+          "size": {
+            "width": 32,
+            "height": 32
+          }
+        }
+      ]
+    },
+    {
+      "id": "wide_alt_card",
+      "slots": []
+    },
+    {
+      "id": "small_card",
+      "slots": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "aurora_origin",
+      "label": "Foundations",
+      "gridbox": "aurora_primary_grid",
+      "rank": 0,
+      "lane": "merge_lane",
+      "start_year": 1936,
+      "width": 183,
+      "height": 84,
+      "template": "wide_card",
+      "position": {
+        "x": 0,
+        "y": 4
+      },
+      "subtech_bindings": [
+        {
+          "child_id": "aurora_origin_subtech",
+          "slot_name": "sub_technology_slot_1",
+          "order": 0
+        }
+      ]
+    },
+    {
+      "id": "aurora_frame",
+      "label": "Frame discipline",
+      "gridbox": "aurora_primary_grid",
+      "rank": 1,
+      "lane": "frame_lane",
+      "start_year": 1938,
+      "width": 183,
+      "height": 84,
+      "template": "wide_card",
+      "position": {
+        "x": 1,
+        "y": 2
+      }
+    },
+    {
+      "id": "aurora_signal",
+      "label": "Signal discipline",
+      "gridbox": "aurora_primary_grid",
+      "rank": 1,
+      "lane": "signal_lane",
+      "start_year": 1938,
+      "width": 183,
+      "height": 84,
+      "template": "wide_card",
+      "position": {
+        "x": 1,
+        "y": 6
+      }
+    },
+    {
+      "id": "aurora_hub",
+      "label": "Convergent method",
+      "gridbox": "aurora_primary_grid",
+      "rank": 2,
+      "lane": "merge_lane",
+      "start_year": 1940,
+      "width": 204,
+      "height": 72,
+      "template": "wide_alt_card",
+      "position": {
+        "x": 2,
+        "y": 4
+      },
+      "offset": {
+        "x": -10.5,
+        "y": 6
+      }
+    },
+    {
+      "id": "aurora_frame_refit",
+      "label": "Frame refinement",
+      "gridbox": "aurora_primary_grid",
+      "rank": 3,
+      "lane": "frame_lane",
+      "start_year": 1942,
+      "width": 183,
+      "height": 84,
+      "template": "wide_card",
+      "position": {
+        "x": 3,
+        "y": 2
+      }
+    },
+    {
+      "id": "aurora_signal_refit",
+      "label": "Signal refinement",
+      "gridbox": "aurora_primary_grid",
+      "rank": 3,
+      "lane": "signal_lane",
+      "start_year": 1942,
+      "width": 183,
+      "height": 84,
+      "template": "wide_card",
+      "position": {
+        "x": 3,
+        "y": 6
+      }
+    },
+    {
+      "id": "aurora_convergence",
+      "label": "Unified practice",
+      "gridbox": "aurora_primary_grid",
+      "rank": 4,
+      "lane": "merge_lane",
+      "start_year": 1944,
+      "width": 204,
+      "height": 72,
+      "template": "wide_alt_card",
+      "position": {
+        "x": 4,
+        "y": 4
+      },
+      "offset": {
+        "x": -10.5,
+        "y": 6
+      }
+    },
+    {
+      "id": "aurora_horizon",
+      "label": "End",
+      "gridbox": "aurora_primary_grid",
+      "rank": 5,
+      "lane": "core_lane",
+      "start_year": 1946,
+      "width": 72,
+      "height": 72,
+      "template": "small_card",
+      "position": {
+        "x": 5,
+        "y": 0
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "aurora_origin",
+      "target": "aurora_frame"
+    },
+    {
+      "source": "aurora_origin",
+      "target": "aurora_signal"
+    },
+    {
+      "source": "aurora_frame",
+      "target": "aurora_hub"
+    },
+    {
+      "source": "aurora_signal",
+      "target": "aurora_hub"
+    },
+    {
+      "source": "aurora_hub",
+      "target": "aurora_frame_refit"
+    },
+    {
+      "source": "aurora_hub",
+      "target": "aurora_signal_refit"
+    },
+    {
+      "source": "aurora_frame_refit",
+      "target": "aurora_convergence"
+    },
+    {
+      "source": "aurora_signal_refit",
+      "target": "aurora_convergence"
+    },
+    {
+      "source": "aurora_convergence",
+      "target": "aurora_horizon"
+    }
+  ],
+  "budgets": {
+    "max_canvas_width": 1700,
+    "max_canvas_height": 900,
+    "max_fanout": 2,
+    "max_long_edge": 3,
+    "target_occupancy": 0.14
+  }
+}

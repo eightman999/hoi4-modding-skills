@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "aurora_combined_view",
+  "trees": [
+    {
+      "id": "primary",
+      "blueprint": "layout-blueprint.example.layout.xml",
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "visibility_group": "main_screen",
+      "include_visibility_group": "default"
+    },
+    {
+      "id": "secondary",
+      "blueprint": "layout-blueprint.example.layout.xml",
+      "offset": {
+        "x": 2100,
+        "y": 0
+      },
+      "visibility_group": "main_screen",
+      "include_visibility_group": "default"
+    }
+  ]
+}

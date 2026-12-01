@@ -1,0 +1,7 @@
+interface:
+  display_name: "HOI4 Tech Tree Creator"
+  short_description: "Layout XML v2で研究ツリーの設計・配置・GUI検証"
+  default_prompt: "Use $hoi4-techtree-creator to design and verify an elegant HOI4 research tree through canonical Layout XML v2."
+
+policy:
+  allow_implicit_invocation: true
